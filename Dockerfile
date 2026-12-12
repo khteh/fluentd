@@ -6,12 +6,12 @@ USER root
 # below RUN includes plugin as examples elasticsearch is not required
 # you may customize including plugins as you wish
 RUN buildDeps="sudo make gcc g++ libc-dev libmaxminddb-dev libgeoip-dev" \
- && apt-get update \
- && apt-get install -y --no-install-recommends libmaxminddb0 libgeoip1t64 $buildDeps \
+ && apt update \
+ && apt install -y --no-install-recommends libmaxminddb0 libgeoip1t64 $buildDeps \
  && sudo gem install fluent-plugin-elasticsearch fluent-plugin-geoip fluent-plugin-filter_typecast fluent-plugin-fields-autotype -- --use-system-libraries \
  && sudo gem sources --clear-all \
  && SUDO_FORCE_REMOVE=yes \
-    apt-get purge -y --auto-remove \
+    apt purge -y --auto-remove \
                   -o APT::AutoRemove::RecommendsImportant=false \
                   $buildDeps \
  && rm -rf /var/lib/apt/lists/* \
