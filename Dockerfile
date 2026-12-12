@@ -1,4 +1,4 @@
-FROM fluent/fluentd:v1.19-debian
+FROM fluent/fluentd:v1.20-debian
 LABEL org.opencontainers.image.authors="Kok How, Teh <funcoolgeeek@gmail.com>"
 # https://github.com/fluent/fluentd-docker-image/blob/master/HOWTOBUILD.md
 # Use root account to use apt
@@ -8,7 +8,7 @@ USER root
 RUN buildDeps="sudo make gcc g++ libc-dev libmaxminddb-dev libgeoip-dev" \
  && apt-get update \
  && apt-get install -y --no-install-recommends libmaxminddb0 libgeoip1t64 $buildDeps \
- && sudo gem install fluent-plugin-elasticsearch fluent-plugin-geoip fluent-plugin-filter_typecast fluent-plugin-fields-autotype \
+ && sudo gem install fluent-plugin-elasticsearch fluent-plugin-geoip fluent-plugin-filter_typecast fluent-plugin-fields-autotype -- --use-system-libraries \
  && sudo gem sources --clear-all \
  && SUDO_FORCE_REMOVE=yes \
     apt-get purge -y --auto-remove \
